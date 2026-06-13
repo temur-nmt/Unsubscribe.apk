@@ -1,6 +1,5 @@
-import { globalStyles, colors } from "@/styles/global";
 import { Tabs } from "expo-router";
-import { Ionicons, FontAwesome5, MaterialIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 
 const TabsLayout = () => {
     return(

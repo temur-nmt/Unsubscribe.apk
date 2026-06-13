@@ -1,21 +1,44 @@
 import { globalStyles, colors } from "@/styles/global";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, View, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Link } from "expo-router";
 
-import SearchHeader from "@/components/SearchHeader";
+import SwitchPageButton from "@/components/SwitchPageButton";
 
 
 const Profile = () => {
     return (
-        <SafeAreaView style={globalStyles.safeArea} edges={['top', 'left', 'right']}>
-            <View>
-                <SearchHeader/>
+        <ScrollView contentContainerStyle={[globalStyles.container, {justifyContent: "flex-start", paddingTop: 10}]}>
+            <View style={profileStyles.container}>
+                <Text style={profileStyles.titles}>Your Orders</Text>
             </View>
-            <ScrollView contentContainerStyle={globalStyles.container}>
-                <Text>Profile Page</Text>
-            </ScrollView>
-        </SafeAreaView>
+            <View style={profileStyles.container}>
+                <Text style={profileStyles.titles}>Buy again</Text>
+            </View>
+            <View style={profileStyles.container}>
+                <Text style={profileStyles.titles}>Your Account</Text>
+                <Link href="/subpages/account">DUMMY BUTTON ACCOUNT</Link>
+            </View>
+        </ScrollView>
     )
 }
 
 export default Profile
+
+const profileStyles = StyleSheet.create({
+    titles: {
+        fontWeight: "bold",
+        fontSize: 32,
+    },
+    container: {
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        width: "100%",
+        paddingLeft: 20,
+        paddingRight: 20,
+    },
+    section: {
+        width: "100%"
+    }
+})

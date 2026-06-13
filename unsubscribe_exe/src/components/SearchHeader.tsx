@@ -1,9 +1,29 @@
-import { View, TextInput, StyleSheet } from "react-native";
+import { View, TextInput, StyleSheet, TouchableOpacity, Text } from "react-native";
+import { router, usePathname } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 
 const SearchHeader = () => {
+
+    const pathname = usePathname();
+    const isSubpage = pathname.includes('/subpages');
+    const isAiPage = pathname.includes('ai');
+
+    if (isAiPage) {
+        return (
+            <View style={{paddingBottom: 10}}>
+                <Text style={{fontSize: 24, fontWeight: "bold", textAlign: "center"}}>AskAndy</Text>
+            </View>
+        );
+    }
+
     return(
         <View style={headerStyles.container}>
+            {isSubpage && <TouchableOpacity 
+                onPress={() => router.back()} 
+                style={headerStyles.backButton}
+            >
+                <Ionicons name="arrow-back" size={26} color="#1f2937" />
+            </TouchableOpacity>}
             <View style={headerStyles.searchbar}>
                 <Ionicons name="search" size={20} color="#888" style={headerStyles.icon} />
                 
@@ -21,12 +41,16 @@ export default SearchHeader
 
 const headerStyles = StyleSheet.create({
     container: {
+        display: "flex",
+        flexDirection: "row",
         paddingHorizontal: 16,
         paddingVertical: 12,
         backgroundColor: '#f3f4f6',
+        alignItems: "center"
     },
     searchbar: {
         flexDirection: "row",
+        flex: 1,
         alignItems: "center",
         backgroundColor: "#e5e7eb",
         borderRadius: 10,
@@ -40,5 +64,9 @@ const headerStyles = StyleSheet.create({
         flex: 1,
         fontSize: 16,
         color: "#1f2937",
-    }
+    },
+    backButton: {
+        marginRight: 12,
+        padding: 4,
+    },
 })

@@ -13,10 +13,11 @@ export const colors = {
 
 export const globalStyles = StyleSheet.create({
     container: {
-        flex: 1,
+        flexGrow: 1,
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: colors.background
+        backgroundColor: colors.background,
+        width: "100%"
     },
     safeArea: {
       flex: 1

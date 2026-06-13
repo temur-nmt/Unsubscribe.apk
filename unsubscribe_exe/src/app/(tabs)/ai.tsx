@@ -4,11 +4,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const Ai = () => {
     return (
-        <SafeAreaView style={globalStyles.safeArea} edges={['top', 'left', 'right']}>
-            <ScrollView contentContainerStyle={globalStyles.container}>
-                <Text>Ai Page</Text>
-            </ScrollView>
-        </SafeAreaView>
+        <ScrollView contentContainerStyle={globalStyles.container}>
+            <Text>Ai Page</Text>
+        </ScrollView>
     )
 }
 
