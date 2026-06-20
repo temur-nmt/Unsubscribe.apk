@@ -1,12 +1,23 @@
 import { View, TextInput, StyleSheet, TouchableOpacity, Text } from "react-native";
-import { router, usePathname } from "expo-router";
+import { router, usePathname, useSegments } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 
 const SearchHeader = () => {
 
     const pathname = usePathname();
-    const isSubpage = pathname.includes('/subpages');
+    const segments = useSegments();
+
+    const isMainTab = segments[0] === '(tabs)';
+    const isSubpage = !isMainTab;
     const isAiPage = pathname.includes('ai');
+
+    const handleGoBack = () => {
+        if (router.canGoBack()) {
+            router.back();
+        } else {
+            router.replace('/');
+        }
+    };
 
     if (isAiPage) {
         return (
@@ -19,7 +30,7 @@ const SearchHeader = () => {
     return(
         <View style={headerStyles.container}>
             {isSubpage && <TouchableOpacity 
-                onPress={() => router.back()} 
+                onPress={handleGoBack} 
                 style={headerStyles.backButton}
             >
                 <Ionicons name="arrow-back" size={26} color="#1f2937" />
