@@ -1,18 +1,9 @@
 import { globalStyles } from "@/styles/global";
 import { Text, ScrollView, View, StyleSheet, Image, useWindowDimensions, FlatList } from "react-native";
 import fetchProducts from "@/utils/utils";
+import { Product  } from "@/utils/utils";
 
 import { useEffect, useState } from "react";
-
-interface Product {
-  category: string,
-  description: string,
-  id: number,
-  image: string,
-  price: number,
-  rating: {rate: number, count: number},
-  title: string,
-}
 
 interface InterestProduct {
   id: number,
