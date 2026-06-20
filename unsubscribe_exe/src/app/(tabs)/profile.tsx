@@ -17,7 +17,7 @@ const Profile = () => {
             </View>
             <View style={profileStyles.container}>
                 <Text style={profileStyles.titles}>Your Account</Text>
-                <Link href="/subpages/account">DUMMY BUTTON ACCOUNT</Link>
+                <Link href="/(subpages)/account">DUMMY BUTTON ACCOUNT</Link>
             </View>
         </ScrollView>
     )
