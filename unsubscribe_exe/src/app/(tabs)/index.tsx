@@ -2,8 +2,8 @@ import { globalStyles } from "@/styles/global";
 import { Text, ScrollView, View, StyleSheet, Image, useWindowDimensions, FlatList } from "react-native";
 import fetchProducts from "@/utils/utils";
 import { Product  } from "@/utils/utils";
-
-import { useEffect, useState } from "react";
+import { FrustrationContext } from "../_layout";
+import { useContext, useEffect, useState } from "react";
 
 interface InterestProduct {
   id: number,
@@ -20,6 +20,12 @@ interface InterestProduct {
 }
 
 const Home = () => {
+
+  const { startCounting } = useContext(FrustrationContext);
+
+  useEffect(() => {
+    startCounting();
+  }, [])
 
   const [products, setProducts] = useState<Product[]>([]);
   const [interestProd, setInterestProducts] = useState<InterestProduct[]>([]);
