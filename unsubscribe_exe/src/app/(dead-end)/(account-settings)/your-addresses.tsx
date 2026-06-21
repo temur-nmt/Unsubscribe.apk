@@ -9,7 +9,6 @@ const YourAddressesPage = () => {
                 <Text style={styles.pageTitle}>Your Addresses</Text>
             </View>
 
-            {/* Add New Address Button */}
             <View style={styles.section}>
                 <TouchableOpacity style={styles.addAddressBox}>
                     <Ionicons name="add" size={32} color="#565959" />
@@ -22,7 +21,6 @@ const YourAddressesPage = () => {
                 </TouchableOpacity>
             </View>
 
-            {/* Default Address */}
             <View style={styles.section}>
                 <View style={styles.addressCard}>
                     <View style={styles.defaultBadgeContainer}>
@@ -51,7 +49,6 @@ const YourAddressesPage = () => {
                 </View>
             </View>
 
-            {/* Secondary Address */}
             <View style={styles.section}>
                 <View style={styles.addressCard}>
                     <Text style={styles.nameText}>Mohammad Mosaddegh</Text>
@@ -187,7 +184,7 @@ const styles = StyleSheet.create({
     actionButtonsRow: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        gap: 12, // Abstand zwischen den Buttons
+        gap: 12,
         borderTopWidth: 1,
         borderTopColor: '#eaeded',
         paddingTop: 12,

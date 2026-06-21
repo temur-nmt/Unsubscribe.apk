@@ -139,8 +139,6 @@ const cartStyles = StyleSheet.create({
         fontSize: 16,
         fontWeight: "bold",
     },
-
-    // --- Empfehlungen Styles ---
     recommendationsContainer: {
         width: "100%",
         paddingHorizontal: 10,

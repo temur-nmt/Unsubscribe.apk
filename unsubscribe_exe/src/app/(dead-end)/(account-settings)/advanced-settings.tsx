@@ -4,12 +4,10 @@ import { useState } from "react";
 import { router } from "expo-router";
 
 const AdvancedSettingsPage = () => {
-    // Ein paar sinnlose, hochtechnisch klingende Toggles
     const [devMode, setDevMode] = useState(false);
     const [telemetry, setTelemetry] = useState(true);
     const [betaFeatures, setBetaFeatures] = useState(false);
 
-    // Das fiese Danger-Zone-Popup
     const handleDeactivate = () => {
         Alert.alert(
             "Deactivate Services",
@@ -31,7 +29,6 @@ const AdvancedSettingsPage = () => {
                 </Text>
             </View>
 
-            {/* Section 1: Developer & Diagnostics (Pure Ablenkung) */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Diagnostics & Telemetry</Text>
                 
@@ -66,7 +63,6 @@ const AdvancedSettingsPage = () => {
                 </TouchableOpacity>
             </View>
 
-            {/* Section 2: Storage & Cache */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Local Storage</Text>
                 
@@ -83,7 +79,6 @@ const AdvancedSettingsPage = () => {
                 </TouchableOpacity>
             </View>
 
-            {/* Section 3: Developer Options */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Developer</Text>
                 
@@ -101,7 +96,6 @@ const AdvancedSettingsPage = () => {
                 </View>
             </View>
 
-            {/* Section 4: The Fake Danger Zone (Der Köder!) */}
             <View style={styles.dangerZoneContainer}>
                 <Text style={styles.dangerZoneTitle}>Danger Zone</Text>
                 
@@ -131,7 +125,6 @@ const AdvancedSettingsPage = () => {
                 </View>
             </View>
 
-            {/* Fake Link zum Service Agreement, der wie ein rechtlicher Hinweis aussieht */}
             <View style={styles.legalSection}>
                 <Text style={styles.legalText}>
                     Changing advanced parameters is subject to our core Service Agreement.
@@ -262,14 +255,14 @@ const styles = StyleSheet.create({
     dangerZoneTitle: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#cc0c39', // Scary red
+        color: '#cc0c39',
         marginBottom: 12,
     },
     dangerBox: {
         borderWidth: 1,
-        borderColor: '#ffb3c6', // Light red border
+        borderColor: '#ffb3c6',
         borderRadius: 8,
-        backgroundColor: '#fff5f7', // Very faint red background
+        backgroundColor: '#fff5f7',
     },
     dangerRow: {
         flexDirection: 'row',
@@ -300,7 +293,7 @@ const styles = StyleSheet.create({
         borderRadius: 6,
     },
     dangerButtonText: {
-        color: '#cc0c39', // Red text for danger button
+        color: '#cc0c39',
         fontWeight: 'bold',
         fontSize: 14,
     },

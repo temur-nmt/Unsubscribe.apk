@@ -27,7 +27,7 @@ const Profile = () => {
                 </View>
                 <View style={profileStyles.headerTextContainer}>
                     <Text style={profileStyles.greeting}>Hello, Jane!</Text>
-                    <Text style={profileStyles.email}>jane.doe@gmail.com</Text>
+                    <Text style={profileStyles.email}>jane.schulze@gmail.com</Text>
                     <Text style={profileStyles.membership}>🌟 Premium Member</Text>
                 </View>
             </View>
@@ -131,7 +131,6 @@ const Profile = () => {
 export default Profile
 
 const profileStyles = StyleSheet.create({
-    // --- NEUE STYLES FÜR HEADER UND QUICK ACTIONS ---
     headerContainer: {
         flexDirection: "row",
         alignItems: "center",
@@ -142,8 +141,8 @@ const profileStyles = StyleSheet.create({
     avatar: {
         width: 60,
         height: 60,
-        borderRadius: 30, // Macht es zu einem perfekten Kreis
-        backgroundColor: "#2563eb", // Schönes modernes Blau
+        borderRadius: 30,
+        backgroundColor: "#2563eb",
         justifyContent: "center",
         alignItems: "center",
         marginRight: 15,
@@ -180,24 +179,24 @@ const profileStyles = StyleSheet.create({
     },
     quickActionsContainer: {
         flexDirection: "row",
-        flexWrap: "wrap", // Bricht in die nächste Zeile um, wenn kein Platz ist
+        flexWrap: "wrap",
         justifyContent: "space-between",
         width: "100%",
         paddingHorizontal: 20,
         marginBottom: 35,
     },
     actionCard: {
-        width: "48%", // Zwei Karten pro Zeile (mit etwas Abstand in der Mitte)
+        width: "48%",
         backgroundColor: "#fff",
-        borderRadius: 16, // Modernere, weichere Ecken
+        borderRadius: 16,
         paddingVertical: 15,
         paddingHorizontal: 12,
         marginBottom: 15,
         alignItems: "center",
-        flexDirection: "row", // Icon links, Text rechts
+        flexDirection: "row",
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.08, // Sehr sanfter Schatten statt harter Linien
+        shadowOpacity: 0.08,
         shadowRadius: 8,
         elevation: 2,
     },

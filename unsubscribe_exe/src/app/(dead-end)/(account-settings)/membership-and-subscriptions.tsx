@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
         color: '#0f1111',
     },
     savingsHero: {
-        backgroundColor: '#232f3e', // Amazon Dark Blue
+        backgroundColor: '#232f3e',
         flexDirection: 'row',
         padding: 16,
         alignItems: 'center',
