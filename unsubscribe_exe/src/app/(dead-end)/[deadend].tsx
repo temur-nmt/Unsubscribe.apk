@@ -5,6 +5,14 @@ import { Ionicons } from '@expo/vector-icons';
 export default function DeadEnd() {
   const { deadend } = useLocalSearchParams();
 
+  const handleGoBack = () => {
+    if (router.canGoBack()) {
+      router.back()
+    } else {
+      router.replace('/')
+    }
+  }
+
   return (
     <View style={styles.container}>
       <Ionicons name="close-circle-outline" size={80} color="#d9534f" style={styles.icon} />
@@ -17,7 +25,7 @@ export default function DeadEnd() {
 
       <TouchableOpacity 
         style={styles.button} 
-        onPress={() => router.back()}
+        onPress={() => handleGoBack()}
       >
         <Text style={styles.buttonText}>Go Back & Keep Searching</Text>
       </TouchableOpacity>
