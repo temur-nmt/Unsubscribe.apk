@@ -1,6 +1,7 @@
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, Button } from 'react-native';
 import { useContext, useEffect } from 'react';
 import { FrustrationContext } from '../_layout';
+import { router } from 'expo-router';
 
 /*
     THIS IS A PLACEHOLDER
@@ -23,6 +24,7 @@ export default function ConfirmCancelPage() {
                 <Text style={styles.shamingText}>
                     It took you exactly <Text style={styles.highlight}>{clickCount} clicks</Text> just to find this page. 
                 </Text>
+                <Button title='DUMMYCONTINUE' onPress={() => router.push("/(cancel-subscription)/cancel-subscription")}/>
             </View>
             
         </View>

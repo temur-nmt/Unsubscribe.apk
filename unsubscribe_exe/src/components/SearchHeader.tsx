@@ -8,6 +8,7 @@ const SearchHeader = () => {
     const segments = useSegments();
 
     const isMainTab = segments[0] === '(tabs)';
+    const isCancelPage = pathname.includes('cancel-subscription')
     const isSubpage = !isMainTab;
     const isAiPage = pathname.includes('ai');
 
@@ -25,6 +26,10 @@ const SearchHeader = () => {
                 <Text style={{fontSize: 24, fontWeight: "bold", textAlign: "center"}}>AskAndy</Text>
             </View>
         );
+    }
+
+    if (isCancelPage) {
+        return null;
     }
 
     return(
