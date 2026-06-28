@@ -4,6 +4,7 @@ import EventOne_Preselection from '@/components/level-2/Event1_Preselection_Conf
 import EventTwo_Misdirection from '@/components/level-2/Event2_Misdirection_TrickWording';
 import EventThree_ClickFatigue from '@/components/level-2/Event3_ClickFatigue';
 import EventFour_OTPObstruction from '@/components/level-3/Event4_OTP_Obstruction';
+import EventFive_FakeAdObstruction from '@/components/level-3/Event5_DisguisedAd';
 import DefaultCancelView from '@/components/CancelSubscriptionPage';
 import FailPage from '@/components/level-2/FailEvent';
 import DarkPatternInfo from '@/components/DarkPatternInfo';
@@ -20,7 +21,6 @@ type Steps =
     | 'LEVEL3_FAKE_AD'
     | 'LEVEL3_DASHBOARD_2'
     | 'LEVEL3_CAPTCHA'
-    | 'LEVEL3_COUNTER_OFFER'
     | 'LEVEL3_INFO';
 
 const CancelSubscriptionPage = () => {
@@ -115,6 +115,11 @@ const CancelSubscriptionPage = () => {
                       onStartCancel={() => {setCurrentStep('LEVEL3_FAKE_AD')}}
                       onFail={triggerEventFailLevel}
                    />;
+            case 'LEVEL3_FAKE_AD':
+                return <EventFive_FakeAdObstruction 
+                            onFail={triggerEventFailLevel}
+                            onSuccess={() => setCurrentStep('LEVEL3_CAPTCHA')}
+                        />
         }
     }
 
