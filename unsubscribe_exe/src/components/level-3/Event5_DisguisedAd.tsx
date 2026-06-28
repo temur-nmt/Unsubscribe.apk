@@ -10,7 +10,7 @@ interface FakeAdProps {
 const EventFive_FakeAdObstruction = ({ onFail, onSuccess }: FakeAdProps) => {
     const [timeLeft, setTimeLeft] = useState(8);
     const [showRealX, setShowRealX] = useState(false);
-    const [adTimeLeft, setAdTimeLeft] = useState(179);
+    const [adTimeLeft, setAdTimeLeft] = useState(60);
 
     useEffect(() => {
         if (timeLeft > 0) {

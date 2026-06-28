@@ -5,6 +5,7 @@ import EventTwo_Misdirection from '@/components/level-2/Event2_Misdirection_Tric
 import EventThree_ClickFatigue from '@/components/level-2/Event3_ClickFatigue';
 import EventFour_OTPObstruction from '@/components/level-3/Event4_OTP_Obstruction';
 import EventFive_FakeAdObstruction from '@/components/level-3/Event5_DisguisedAd';
+import EventSix_CaptchaObstruction from '@/components/level-3/Event6_Captcha_Obstruction';
 import DefaultCancelView from '@/components/CancelSubscriptionPage';
 import FailPage from '@/components/level-2/FailEvent';
 import DarkPatternInfo from '@/components/DarkPatternInfo';
@@ -120,6 +121,37 @@ const CancelSubscriptionPage = () => {
                             onFail={triggerEventFailLevel}
                             onSuccess={() => setCurrentStep('LEVEL3_CAPTCHA')}
                         />
+            case 'LEVEL3_CAPTCHA':
+                return <EventSix_CaptchaObstruction 
+                            onFail={triggerEventFailLevel}
+                            onSuccess={() => setCurrentStep('LEVEL3_INFO')}
+                        />
+            case 'LEVEL3_INFO':
+                return (
+                    <ScrollView contentContainerStyle={styles.container}>
+                        <DarkPatternInfo 
+                            patternName="Obstruction"
+                            title="The Verification Pit"
+                            description="This pattern deliberately places unnecessary hurdles in your path to exhaust your resolve. By forcing you to switch contexts for an arbitrary OTP and trapping you in a repetitive image Captcha, the system wears you down mentally to make you abandon the cancellation entirely."
+                            url="https://dapde.de/en/dark-patterns-en/types-and-examples-en/hindernisse2-en/"
+                        />
+                        <DarkPatternInfo 
+                            patternName="Disguised Ad"
+                            title="The Trojan Horse"
+                            description="This deceptive overlay camouflages itself as a system reward while hiding its true nature. By weaponizing a fake 'close' button and an aggressive countdown timer, it exploits your muscle memory and impatience, tricking you into clicking a trap before the actual, hidden exit appears."
+                            url="https://dapde.de/en/dark-patterns-en/types-and-examples-en/irref%C3%BChrung2-en/"
+                        />
+                        <TouchableOpacity style={styles.button}>
+                            <Text style={styles.buttonText}>Proceed to Next Challenge</Text>
+                        </TouchableOpacity>
+                        <ConfettiCannon 
+                            count={200} 
+                            origin={{ x: -10, y: 0 }} 
+                            fallSpeed={2500}
+                            fadeOut={true}
+                        />
+                    </ScrollView>
+                )
         }
     }
 
