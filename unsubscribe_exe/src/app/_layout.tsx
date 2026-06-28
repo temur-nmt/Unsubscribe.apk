@@ -27,7 +27,7 @@ export default function RootLayout() {
   const stopCounting = () => setIsCounting(false);
   const resetCount = () => {
       setClickCount(0);
-      setIsCounting(false);
+      setIsCounting(true);
   };
 
   return(
