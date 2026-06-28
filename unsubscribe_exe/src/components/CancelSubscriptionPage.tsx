@@ -3,9 +3,10 @@ import { Ionicons } from "@expo/vector-icons";
 
 interface DefaultCancelViewProps {
     onStartCancel: () => void;
+    onFail: () => void;
 }
 
-const DefaultCancelView = ({ onStartCancel }: DefaultCancelViewProps) => {
+const DefaultCancelView = ({ onStartCancel, onFail }: DefaultCancelViewProps) => {
 
     const date = new Date();
     date.setMonth(date.getMonth() + 1);
@@ -54,7 +55,7 @@ const DefaultCancelView = ({ onStartCancel }: DefaultCancelViewProps) => {
                 </View>
             </View>
 
-            <TouchableOpacity style={styles.primaryButton} activeOpacity={0.8}>
+            <TouchableOpacity style={styles.primaryButton} onPress={onFail} activeOpacity={0.8}>
                 <Text style={styles.primaryButtonText}>Keep Premium & Return</Text>
             </TouchableOpacity>
 
