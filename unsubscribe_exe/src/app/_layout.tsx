@@ -14,17 +14,15 @@ export const FrustrationContext = createContext({
 export default function RootLayout() {
   const pathname = usePathname(); 
   const [clickCount, setClickCount] = useState(0); 
-  const [isCounting, setIsCounting] = useState(false); // NEU: Der An/Aus-Schalter
+  const [isCounting, setIsCounting] = useState(false);
 
   useEffect(() => {
-    // 2. Er zählt nur noch hoch, wenn die Falle scharfgestellt ist (isCounting === true)
     if (isCounting) {
       setClickCount((prev) => prev + 1);
-      console.log(`[Labyrinth aktiv] Klicks: ${clickCount + 1} | Pfad: ${pathname}`);
+      // console.log(`[Labyrinth aktiv] Klicks: ${clickCount + 1} | Pfad: ${pathname}`);
     }
   }, [pathname]);
 
-  // 3. Die Fernbedienungs-Funktionen
   const startCounting = () => setIsCounting(true);
   const stopCounting = () => setIsCounting(false);
   const resetCount = () => {
