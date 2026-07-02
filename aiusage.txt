@@ -1,0 +1,35 @@
+- 09.6. - 10.00 GPT5.3-mini: generate react-native code tutorial
+- 09.6. - 11.15 GPT5.3-mini: generate react-native code tutorial
+- 09.6. - 15.40 GPT5.3-mini: generate react-native code tutorial
+- 10.6. - 12.20 GPT5.3-mini: explain react-native code snippet
+- 15.6. - 11.30 GPT5.3-mini: generate example react-native code
+- 15.6. - 14.45 GPT5.5: generate example react-native code
+- 16.6. - 10.15 GPT5.5: generate example react-native code
+- 16.6. - 10.30 GPT5.5: debug react-native trace
+- 20.6. - 12.30 GPT5.3-mini: explain react-native code snippet
+- 20.6. - 12.45 GPT5.3-mini: explain react-native code snippet
+- 20.6. - 14.15 GPT5.3-mini: debug react-native code
+- 20.6. - 19.00 Gemini 3.1 Pro: generate filler pages
+- 21.6. - 20.00 Gemini 3.1 Pro: generate filler pages
+- 21.6. - 10.30 GPT5.3-mini: resolve issues with expo go and project dependencies
+- 21.6. - 10.35 GPT5.3-mini: resolve issues with expo go and project dependencies
+- 21.6. - 10.40 GPT5.3-mini: resolve issues with expo go and project dependencies
+- 21.6. - 10.45 GPT5.3-mini: resolve issues with expo go and project dependencies
+- 21.6. - 10.50 GPT5.3-mini: resolve issues with expo go and project dependencies
+- 21.6. - 10.30 GPT5.3-mini: generate example react-native code
+- 27.6. - 18.30 Gemini 3.1 Pro: styling for level 2
+- 28.6. - 16.15 Gemini 3.1 Pro: styling for level 3
+- 30.6. - 10.20 GPT5.5: resolve start issues react-native app on physical hardware
+- 30.6. - 10.25 GPT5.5: resolve start issues react-native app on physical hardware
+- 30.6. - 10.30 GPT5.5: resolve start issues react-native app on physical hardware
+- 30.6. - 10.35 GPT5.5: resolve start issues react-native app on physical hardware
+- 30.6. - 13.20 GPT5.5: generate example react-native code
+- 01.7. - 12.30 GPT5.5: generate example react-native code
+- 01.7. - 13.00 GPT5.5: generate example react-native code
+- 01.7. - 13.30 GPT5.5: generate example react-native code
+- 01.7. - 14.30 GPT5.5: generate example react-native code
+- 02.7. - 10.00 GPT5.3-mini: generate example react-native code
+- 02.7. - 12.00 GPT5.3-mini: generate example react-native code
+- 02.7. - 14.30 GPT5.3-mini: debug react-native code crash
+- 02.7. - 18.30 GPT5.5: debug react-native trace
+
