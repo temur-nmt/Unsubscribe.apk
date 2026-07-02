@@ -5,6 +5,7 @@ import * as Device from 'expo-device';
 
 const ConnectedDevicesPage = () => {
 
+    // user specific software data
     const currentOS = Device.osName || "Unknown OS";
     const osVersion = Device.osVersion || "1.0";
     const isRealDevice = Device.isDevice;

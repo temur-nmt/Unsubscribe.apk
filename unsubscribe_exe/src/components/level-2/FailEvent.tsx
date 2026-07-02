@@ -8,6 +8,7 @@ const FailPage = () => {
 
     const { resetCount } = useContext(FrustrationContext);
 
+    // reset counter and send user back to start
     const handleClick = () => {
         resetCount();
         router.dismissAll();

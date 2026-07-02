@@ -13,9 +13,7 @@ const SearchHeader = () => {
   const segments = useSegments();
 
   const isMainTab = segments[0] === "(tabs)";
-  const isCancelPage =
-    pathname.includes("cancel-subscription") ||
-    pathname.includes("confirm-cancel");
+  const isCancelPage = pathname.includes("cancel-subscription") || pathname.includes("confirm-cancel");
   const isSubpage = !isMainTab;
   const isAiPage = pathname.includes("ai");
 

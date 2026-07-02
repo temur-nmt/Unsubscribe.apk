@@ -32,7 +32,7 @@ const CancelSubscriptionPage = () => {
         setHasFailed(true);
     };
 
-    
+    // toast for successfull OTP authentication
     useEffect(() => {
         if (currentStep == 'LEVEL3_DASHBOARD_2') {
             const timer = setTimeout(() => {

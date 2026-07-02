@@ -10,6 +10,7 @@ interface DarkPatternInfoProps {
 
 const DarkPatternInfo = ({ patternName, title, description, url }: DarkPatternInfoProps) => {
 
+    // opens info page
     const handeClick = (url: string) => {
         Linking.canOpenURL(url).then(supported => {
             if (supported) {

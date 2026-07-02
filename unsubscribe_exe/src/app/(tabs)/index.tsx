@@ -23,6 +23,7 @@ const Home = () => {
 
   const { startCounting } = useContext(FrustrationContext);
 
+  // starts the counter for clicks
   useEffect(() => {
     startCounting();
   }, [])
@@ -30,6 +31,7 @@ const Home = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [interestProd, setInterestProducts] = useState<InterestProduct[]>([]);
 
+  // generates random discounts for products
   const addDiscounts = (arr: InterestProduct[]) => {
     arr.map((entry) => {
       const randomDiscount = Math.trunc(Math.random() * (60 - 10 + 1) + 10);
@@ -41,6 +43,7 @@ const Home = () => {
     return arr
   }
 
+  // fetches product data from api
   useEffect(() => {
     const loadData = async () => {
       const dataProducts = await fetchProducts(`https://fakestoreapi.com/products`);
@@ -51,6 +54,7 @@ const Home = () => {
     loadData();
   }, [])
 
+  // layout variables
   const { width } = useWindowDimensions(); 
   const PADDING = 10;
   const SPACING = 15;
