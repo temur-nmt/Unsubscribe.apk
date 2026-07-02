@@ -1,8 +1,18 @@
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import ConfettiCannon from "react-native-confetti-cannon";
 import { router } from "expo-router";
+import { FrustrationContext } from "@/app/_layout";
+import { useContext } from "react";
 
 const FailPage = () => {
+
+    const { resetCount } = useContext(FrustrationContext);
+
+    const handleClick = () => {
+        resetCount();
+        router.dismissAll();
+    }
+
     return (
         <View style={styles.container}>
             <ConfettiCannon 
@@ -20,7 +30,7 @@ const FailPage = () => {
                 
                 <TouchableOpacity 
                     style={styles.button} 
-                    onPress={() => router.dismissAll()}
+                    onPress={handleClick}
                 >
                     <Text style={styles.buttonText}>Damn it...</Text>
                 </TouchableOpacity>
