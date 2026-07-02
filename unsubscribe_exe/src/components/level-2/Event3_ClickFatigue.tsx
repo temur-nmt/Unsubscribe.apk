@@ -83,6 +83,9 @@ const EventThree_ClickFatigue = ({ onFail, onSuccess }: EventThreeProps) => {
                 <TouchableOpacity style={styles.submitButton} onPress={handleSubmit}>
                     <Text style={styles.submitButtonText}>Save Preferences & Submit</Text>
                 </TouchableOpacity>
+                <TouchableOpacity style={styles.submitButton} onPress={onSuccess}>
+                    <Text style={styles.submitButtonText}>Dummy Skip</Text>
+                </TouchableOpacity>
 
             </View>
         </View>
