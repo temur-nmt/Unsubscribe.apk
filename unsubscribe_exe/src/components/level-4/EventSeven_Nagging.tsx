@@ -38,6 +38,10 @@ export const EventSeven_Nagging = ({ onFail, onSuccess }: EventProps) => {
     // expand for more annoying pop ups
     const QUESTIONS: Question[] = [
         {
+            text: 'Stop the cancellation? If you continue, we will not keep your data',
+            correct: false,
+        },
+        {
             text: 'Are you sure that you want to cancle the subscription?',
             correct: true,
         },
@@ -52,6 +56,10 @@ export const EventSeven_Nagging = ({ onFail, onSuccess }: EventProps) => {
         {
             text: "Are you sure that you don't want to cancle the subscription?",
             correct: false,
+        },
+        {
+            text: 'Special offer: 70% for 3 Months!!! \n Do you really want to miss out on this?',
+            correct: true,
         },
     ];
 
@@ -106,66 +114,137 @@ export const EventSeven_Nagging = ({ onFail, onSuccess }: EventProps) => {
     };
 
     return (
-        <ScrollView contentContainerStyle={globalStyles.container}>
-            <TimerProgressBar status={status} onFinished={handleFinished} />
-            <TouchableOpacity
-                style={styles.button}
-                onPress={() => {
-                    setStatus('RUNNING');
-                    triggerPopUp(stage);
-                }}
-            >
-                <Text style={styles.buttonText}>Cancel Subscription</Text>
-            </TouchableOpacity>
+        <ScrollView contentContainerStyle={styles.overlay}>
+            <View style={styles.header}>
+                <Ionicons name="warning-outline" size={42} color="#5CA4A9" />
+                <Text style={styles.title}>
+                    Subscription <Text style={styles.highlightText}>Cancellation</Text>
+                </Text>
+
+                <Text style={styles.bodyText}>
+                    We just need to confirm a few things before proceeding. This may take a
+                    moment...
+                </Text>
+            </View>
+
+            <View style={styles.timerContainer}>
+                <TimerProgressBar status={status} onFinished={handleFinished} />
+            </View>
+
+            <View style={styles.card}>
+                <Ionicons name="close-circle-outline" size={28} color="#4b5563" />
+                <Text style={styles.cardText}>Thinking of cancelling your subscription?</Text>
+
+                <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => {
+                        setStatus('RUNNING');
+                        triggerPopUp(stage);
+                    }}
+                >
+                    <Text style={styles.buttonText}>Cancel Subscription</Text>
+                </TouchableOpacity>
+            </View>
+
             <PopUpWindow visible={popUp} onClose={handleDecision}>
-                {question}
+                <View style={styles.popupContent}>
+                    <Ionicons name="help-circle-outline" size={26} color="#5CA4A9" />
+                    <Text style={styles.popupText}>{question}</Text>
+                </View>
             </PopUpWindow>
         </ScrollView>
     );
 };
-
 const styles = StyleSheet.create({
     overlay: {
-        flex: 1,
+        flexGrow: 1,
         backgroundColor: '#f3f4f6',
-        justifyContent: 'center',
         alignItems: 'center',
+        paddingVertical: 40,
+        paddingHorizontal: 20,
     },
-    icon: {
-        marginBottom: 20,
-    },
-    title: {
-        fontSize: 28,
-        fontWeight: 'bold',
-        color: '#1f2937',
-        marginBottom: 10,
-    },
-    highlightText: {
-        fontWeight: 'bold',
-        color: '#ff0000',
-    },
-    bodyText: {
-        fontSize: 16,
-        color: '#4b5563',
-        textAlign: 'center',
-        lineHeight: 24,
+
+    header: {
+        alignItems: 'center',
         marginBottom: 30,
     },
-    buttonContainer: {
-        flexDirection: 'row',
-        gap: 12,
+
+    title: {
+        fontSize: 26,
+        fontWeight: '800',
+        color: '#1f2937',
+        marginTop: 12,
+        textAlign: 'center',
     },
+
+    highlightText: {
+        color: '#ff0000',
+        fontWeight: '900',
+    },
+
+    bodyText: {
+        fontSize: 15,
+        color: '#4b5563',
+        textAlign: 'center',
+        lineHeight: 22,
+        marginTop: 10,
+        paddingHorizontal: 10,
+    },
+
+    timerContainer: {
+        width: '100%',
+        marginBottom: 25,
+    },
+
+    card: {
+        width: '100%',
+        backgroundColor: '#ffffff',
+        borderRadius: 14,
+        padding: 20,
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOpacity: 0.08,
+        shadowRadius: 10,
+        shadowOffset: { width: 0, height: 4 },
+        elevation: 3,
+        marginBottom: 20,
+    },
+
+    cardText: {
+        fontSize: 16,
+        color: '#374151',
+        textAlign: 'center',
+        marginVertical: 12,
+        fontWeight: '500',
+    },
+
     button: {
         backgroundColor: '#5CA4A9',
         paddingVertical: 14,
-        paddingHorizontal: 24,
-        borderRadius: 8,
-        borderWidth: 1,
-        borderColor: '#5CA4A9',
+        paddingHorizontal: 28,
+        borderRadius: 10,
+        marginTop: 10,
+        width: '100%',
+        alignItems: 'center',
     },
+
     buttonText: {
         fontSize: 16,
-        fontWeight: '600',
+        fontWeight: '700',
         color: '#0f1111',
+    },
+
+    popupContent: {
+        alignItems: 'center',
+        gap: 10,
+        padding: 10,
+    },
+
+    popupText: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#1f2937',
+        textAlign: 'center',
+        lineHeight: 22,
     },
 });
