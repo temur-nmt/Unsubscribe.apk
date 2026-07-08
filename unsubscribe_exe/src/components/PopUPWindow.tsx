@@ -1,5 +1,4 @@
 import { View, StyleSheet, TouchableOpacity, Text, Modal, TextProps } from 'react-native';
-import { useState } from 'react';
 
 interface PopUpWindowProps extends TextProps {
     visible: boolean;

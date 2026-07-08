@@ -14,7 +14,7 @@ type Question = {
     correct: boolean;
 };
 
-export const EventSeven_Nagging = ({ onFail, onSuccess }: EventProps) => {
+const EventSeven_Nagging = ({ onFail, onSuccess }: EventProps) => {
     //control pop up visibility
     const [popUp, setPopUp] = useState<boolean>(false);
     //control timer status
@@ -144,6 +144,9 @@ export const EventSeven_Nagging = ({ onFail, onSuccess }: EventProps) => {
         </ScrollView>
     );
 };
+
+export default EventSeven_Nagging;
+
 const styles = StyleSheet.create({
     overlay: {
         flexGrow: 1,

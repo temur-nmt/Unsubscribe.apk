@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { ScrollView, TouchableOpacity, StyleSheet, Text, View } from 'react-native';
 import EventOne_Preselection from '@/components/level-2/Event1_Preselection_Confirmshame';
 import EventTwo_Misdirection from '@/components/level-2/Event2_Misdirection_TrickWording';
@@ -6,14 +6,15 @@ import EventThree_ClickFatigue from '@/components/level-2/Event3_ClickFatigue';
 import EventFour_OTPObstruction from '@/components/level-3/Event4_OTP_Obstruction';
 import EventFive_FakeAdObstruction from '@/components/level-3/Event5_DisguisedAd';
 import EventSix_CaptchaObstruction from '@/components/level-3/Event6_Captcha_Obstruction';
+import EventSeven_Nagging from '@/components/level-4/EventSeven_Nagging';
 import DefaultCancelView from '@/components/CancelSubscriptionPage';
 import FailPage from '@/components/level-2/FailEvent';
 import DarkPatternInfo from '@/components/DarkPatternInfo';
 import ConfettiCannon from 'react-native-confetti-cannon';
-import Toast from 'react-native-toast-message';
-import { EventSeven_Nagging } from '@/components/level-4/EventSeven_Nagging';
 import WinScreen from '@/components/winscreen';
+import Toast from 'react-native-toast-message';
 import { router } from 'expo-router';
+import { FrustrationContext } from '../_layout';
 
 type Steps =
     | 'LEVEL2_PRESELECTION'
@@ -34,6 +35,7 @@ type Steps =
 const CancelSubscriptionPage = () => {
     const [currentStep, setCurrentStep] = useState<Steps>('LEVEL2_PRESELECTION');
     const [hasFailed, setHasFailed] = useState(false);
+    const { resetCount } = useContext(FrustrationContext);
 
     const triggerEventFailLevel = () => {
         setHasFailed(true);
@@ -52,6 +54,8 @@ const CancelSubscriptionPage = () => {
             }, 500);
 
             return () => clearTimeout(timer);
+        } else if (currentStep == 'WIN_SCREEN') {
+            resetCount();
         }
     }, [currentStep]);
 
