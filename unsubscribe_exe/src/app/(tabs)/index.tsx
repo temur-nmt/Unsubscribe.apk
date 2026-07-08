@@ -38,7 +38,7 @@ const Home = () => {
       const discountVal = entry.price * (randomDiscount / 100)
       const discountString = (entry.price - discountVal).toFixed(2)
       entry.discount = Number(discountString);
-      entry.discountPercentage = Math.trunc(discountVal);
+      entry.discountPercentage = randomDiscount;
     })
     return arr
   }
