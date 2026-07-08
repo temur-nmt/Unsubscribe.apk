@@ -8,6 +8,7 @@ interface DefaultCancelViewProps {
 
 const DefaultCancelView = ({ onStartCancel, onFail }: DefaultCancelViewProps) => {
 
+    // date formatting to show the actual next month
     const date = new Date();
     date.setMonth(date.getMonth() + 1);
     const month = date.toLocaleString('default', {month: 'long'});

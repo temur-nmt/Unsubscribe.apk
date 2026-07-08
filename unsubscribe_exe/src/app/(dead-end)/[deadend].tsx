@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 export default function DeadEnd() {
   const { deadend } = useLocalSearchParams();
 
+  // returns to previous page if one exists, else to home page
   const handleGoBack = () => {
     if (router.canGoBack()) {
       router.back()
