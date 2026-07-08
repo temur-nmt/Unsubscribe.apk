@@ -1,6 +1,7 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Vibration } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useEffect } from 'react';
 
 export default function DeadEnd() {
   const { deadend } = useLocalSearchParams();
@@ -13,6 +14,10 @@ export default function DeadEnd() {
       router.replace('/')
     }
   }
+
+  useEffect(() => {
+          Vibration.vibrate(1000);
+  }, [])
 
   return (
     <View style={styles.container}>
