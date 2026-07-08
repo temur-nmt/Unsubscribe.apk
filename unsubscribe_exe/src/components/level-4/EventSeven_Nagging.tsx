@@ -1,16 +1,5 @@
-import {
-    View,
-    ScrollView,
-    TextInput,
-    StyleSheet,
-    TouchableOpacity,
-    Text,
-    Modal,
-    ViewProps,
-} from 'react-native';
-import { router, usePathname } from 'expo-router';
-import { useEffect, useState, useRef } from 'react';
-import { globalStyles } from '@/styles/global';
+import { View, ScrollView, StyleSheet, TouchableOpacity, Text } from 'react-native';
+import { useState, useRef } from 'react';
 import PopUpWindow from '../PopUPWindow';
 import { TimerProgressBar, TimerState } from '../TimerProgressBar';
 import { Ionicons } from '@expo/vector-icons';
@@ -42,19 +31,19 @@ export const EventSeven_Nagging = ({ onFail, onSuccess }: EventProps) => {
             correct: false,
         },
         {
-            text: 'Are you sure that you want to cancle the subscription?',
+            text: 'Are you sure that you want to cancel the subscription?',
             correct: true,
         },
         {
-            text: 'Are you really sure that you want to cancle the subscription?',
+            text: 'Are you really sure that you want to cancel the subscription?',
             correct: true,
         },
         {
-            text: 'Are you really really sure that you want to cancle the subscription?',
+            text: 'Are you really really sure that you want to cancel the subscription?',
             correct: true,
         },
         {
-            text: "Are you sure that you don't want to cancle the subscription?",
+            text: "Are you sure that you don't want to cancel the subscription?",
             correct: false,
         },
         {

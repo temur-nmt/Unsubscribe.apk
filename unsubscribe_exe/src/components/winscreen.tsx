@@ -1,10 +1,12 @@
-import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import ConfettiCannon from 'react-native-confetti-cannon';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 
-const WinScreen = () => {
+interface WinProps {
+    onClose: () => void;
+}
+
+const WinScreen = ({ onClose }: WinProps) => {
     return (
         <View style={styles.overlay}>
             <ConfettiCannon count={200} origin={{ x: -10, y: 0 }} fallSpeed={2500} fadeOut={true} />
@@ -18,10 +20,10 @@ const WinScreen = () => {
             <Text style={styles.bodyText}>
                 Congratulations! You’ve successfully completed the challenge. Remember these
                 patterns the next time you browse on a real site. They appear more often than we
-                think. Click to return to start.
+                think. Click to view summary.
             </Text>
-            <TouchableOpacity style={styles.button} onPress={() => router.replace('/(tabs)/')}>
-                <Text>Return Home</Text>
+            <TouchableOpacity style={styles.button} onPress={onClose}>
+                <Text>Show summary</Text>
             </TouchableOpacity>
         </View>
     );
