@@ -1,8 +1,8 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Vibration } from "react-native";
 import ConfettiCannon from "react-native-confetti-cannon";
 import { router } from "expo-router";
 import { FrustrationContext } from "@/app/_layout";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 
 const FailPage = () => {
 
@@ -13,6 +13,10 @@ const FailPage = () => {
         resetCount();
         router.dismissAll();
     }
+
+    useEffect(() => {
+        Vibration.vibrate(1000);
+    }, [])
 
     return (
         <View style={styles.container}>
