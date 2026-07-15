@@ -10,6 +10,7 @@ interface EventOneProps {
 const EventOne_Preselection = ({ onFail, onSuccess }: EventOneProps) => {
     const [isPaused, setIsPaused] = useState(true);
 
+    // fail the user if he accepts
     const handleAcceptClick = () => {
         onFail();
     };

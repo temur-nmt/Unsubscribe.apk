@@ -10,6 +10,7 @@ import SwitchPageButton from "@/components/SwitchPageButton";
 const Profile = () => {
     const [products, setProducts] = useState<Product[]>([]);
 
+    // fetches products from fake api
     useEffect(() => {
         const loadData = async () => {
             const dataProducts = await fetchProducts(`https://fakestoreapi.com/products`);

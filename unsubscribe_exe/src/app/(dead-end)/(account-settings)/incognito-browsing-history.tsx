@@ -22,6 +22,7 @@ const BrowsingHistoryPage = () => {
         );
     };
 
+    // toggles switches back to true
     useEffect(() => {
         setTimeout(() => setIsTrackingEnabled(true), 300);
     }, [isTrackingEnabled])

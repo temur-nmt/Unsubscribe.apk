@@ -8,6 +8,7 @@ import ConfettiCannon from "react-native-confetti-cannon";
 export default function ConfirmCancelPage() {
     const { clickCount, stopCounting } = useContext(FrustrationContext);
 
+    // stop counting the page clicks once you clear the level
     useEffect(() => {
         stopCounting();
     }, []);

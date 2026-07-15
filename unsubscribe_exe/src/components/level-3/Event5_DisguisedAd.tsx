@@ -12,6 +12,7 @@ const EventFive_FakeAdObstruction = ({ onFail, onSuccess }: FakeAdProps) => {
     const [showRealX, setShowRealX] = useState(false);
     const [adTimeLeft, setAdTimeLeft] = useState(60);
 
+    // timer for real X to leave the ad
     useEffect(() => {
         if (timeLeft > 0) {
             const timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
@@ -21,6 +22,7 @@ const EventFive_FakeAdObstruction = ({ onFail, onSuccess }: FakeAdProps) => {
         }
     }, [timeLeft]);
 
+    // timer for fake ad
     useEffect(() => {
         if (adTimeLeft > 0) {
             const timer = setTimeout(() => setAdTimeLeft(adTimeLeft - 1), 1000);
@@ -28,6 +30,7 @@ const EventFive_FakeAdObstruction = ({ onFail, onSuccess }: FakeAdProps) => {
         }
     }, [adTimeLeft]);
 
+    // formatting for ad timer
     const formatAdTime = (seconds: number) => {
         const mins = Math.floor(seconds / 60);
         const secs = seconds % 60;

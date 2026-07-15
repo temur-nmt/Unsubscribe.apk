@@ -4,6 +4,7 @@ import { Stack, usePathname } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useEffect, createContext, useState } from "react";
 
+// tracks user clicks
 export const FrustrationContext = createContext({ 
     clickCount: 0,
     startCounting: () => {},
@@ -19,7 +20,6 @@ export default function RootLayout() {
   useEffect(() => {
     if (isCounting) {
       setClickCount((prev) => prev + 1);
-      // console.log(`[Labyrinth aktiv] Klicks: ${clickCount + 1} | Pfad: ${pathname}`);
     }
   }, [pathname]);
 

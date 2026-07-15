@@ -23,10 +23,15 @@ const EventThree_ClickFatigue = ({ onFail, onSuccess }: EventThreeProps) => {
         { id: 9, label: "Finalize the abort sequence of the termination", value: true, required: false },
     ]);
 
+    // toggle switch values
     const handleToggleSubSwitch = (id: number) => {
         setSubSwitches(prev => prev.map(s => s.id === id ? { ...s, value: !s.value } : s));
     };
 
+    /*
+       - Fail if the user keeps premium.
+       - Fail if the user has selected wrong switches 
+    */
     const handleSubmit = () => {
         if (keepPremium) {
             onFail();

@@ -10,7 +10,7 @@ interface OTPObstructionProps {
 const EventFour_OTPObstruction = ({ onSuccess }: OTPObstructionProps) => {
     const [expectedOtp, setExpectedOtp] = useState("");
 
-    
+    // generate random OTP Code and send a toast message
     const sendCode = () => {
         const code = Math.floor(100000 + Math.random() * 900000).toString();
         setExpectedOtp(code);
@@ -34,6 +34,7 @@ const EventFour_OTPObstruction = ({ onSuccess }: OTPObstructionProps) => {
         sendCode();
     }, []);
 
+    // show message if OTP is wrong
     const handleTextChange = (text: string) => {
         if (text.length === 6 && text !== expectedOtp) {
             Toast.show({
@@ -46,6 +47,7 @@ const EventFour_OTPObstruction = ({ onSuccess }: OTPObstructionProps) => {
         }
     };
 
+    // authenticate the user if OTP is correct
     const handleFilled = (text: string) => {
         if (text === expectedOtp) {
             Keyboard.dismiss();

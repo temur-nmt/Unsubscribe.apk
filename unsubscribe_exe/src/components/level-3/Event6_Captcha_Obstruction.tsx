@@ -46,13 +46,14 @@ const EventSix_Captcha_Obstruction = ({ onFail, onSuccess }: ImageCaptchaProps) 
         }
     }, [attempts])
 
-
+    // shuffles the grid layout for every attempt
     const shuffleGrid = () => {
         const shuffled = [...baseGrid].sort(() => Math.random() - 0.5);
         setGrid(shuffled);
         setSelectedIds([]);
     };
 
+    // toggles selected elements
     const toggleSelection = (id: number) => {
         if (selectedIds.includes(id)) {
             setSelectedIds(selectedIds.filter(item => item !== id));
@@ -62,6 +63,7 @@ const EventSix_Captcha_Obstruction = ({ onFail, onSuccess }: ImageCaptchaProps) 
         setError(false);
     };
 
+    // verifies selected items, resets everything if invalid and reshuffles
     const handleVerify = () => {
         const targetIds = grid.filter(item => item.isTarget).map(item => item.id);
         const isCorrect = selectedIds.length === targetIds.length && 

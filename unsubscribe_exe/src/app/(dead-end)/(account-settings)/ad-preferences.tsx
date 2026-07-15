@@ -16,6 +16,7 @@ const AdPreferencesPage = () => {
         );
     };
 
+    // toggles the switches back
     useEffect(() => {
         setTimeout(() => setInterestBased(true),300);
     }, [interestBased])
